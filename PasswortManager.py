@@ -35,12 +35,13 @@ def check_password(password):
         errors.append("Das Password muss mindestens eine Zahl enthalten.")
     if re.search(r"(.)\1{2,}", password):
         errors.append("Das Passwort darf keine 3 gleichen Zeichen hintereinander enthalten.")
-    if re.search(r"(.{2,})\1", password):
-        errors.append("Das Passwort darf keine 3 gleichen Zeichen hintereinander enthalten.")
+    if re.search(r"(.{3,})\1", password):
+        errors.append("Das Passwort darf keine wiederholten Zeichenfolgen enthalten.")
 
     for bad_word in BLACKLIST:
         if len(bad_word) >= 4 and bad_word in password_lower:
             errors.append(f"Das Passwort enthält einen unzulässigen Begriff {bad_word}.")
+            break
 
     if len(errors) == 0:
         return True, "Passwort ist sicher!"
@@ -48,7 +49,7 @@ def check_password(password):
         return False, errors
 
 
-test_pw = "AlexanderIstGeil2005!"
+test_pw = "AlexanderDerAdminIstGeil2005!"
 is_valid, message = check_password(test_pw)
 
 print("Gültig?", is_valid)
