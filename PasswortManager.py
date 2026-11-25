@@ -1,1 +1,56 @@
+import string
+import re
 
+def load_blacklist(filepath="blacklist.txt"):
+    try:
+        with open(filepath, "r", encoding="utf-8") as f:
+            return [
+                line.strip().lower()
+                for line in f
+                if line.strip() and not line.startswith("#")
+            ]
+    except FileNotFoundError:
+        return []
+
+
+BLACKLIST = load_blacklist()
+
+def check_password(password):
+    errors = []
+    has_special = any(char in string.punctuation for char in password)
+    has_upper = any(char.isupper() for char in password)
+    has_lower = any(char.islower() for char in password)
+    has_digit = any(char.isdigit() for char in password)
+    password_lower = password.lower()
+
+    if len(password) < 12:
+        errors.append("Das Passwort muss mindestens 12 Zeichen lang sein.")
+    if not has_special:
+        errors.append("Das Passwort muss mindestens ein Sonderzeichen beinhalten")
+    if not has_upper:
+        errors.append("Das Passwort muss mindestens einen Großbuchstaben verwenden.")
+    if not has_lower:
+        errors.append("Passwort nicht in Capslock.")
+    if not has_digit:
+        errors.append("Das Password muss mindestens eine Zahl enthalten.")
+    if re.search(r"(.)\1{2,}", password):
+        errors.append("Das Passwort darf keine 3 gleichen Zeichen hintereinander enthalten.")
+    if re.search(r"(.{3,})\1", password):
+        errors.append("Das Passwort darf keine wiederholten Zeichenfolgen enthalten.")
+
+    for bad_word in BLACKLIST:
+        if len(bad_word) >= 4 and bad_word in password_lower:
+            errors.append(f"Das Passwort enthält einen unzulässigen Begriff {bad_word}.")
+            break
+
+    if len(errors) == 0:
+        return True, "Passwort ist sicher!"
+    else:
+        return False, errors
+
+
+test_pw = "AlexanderDerAdminIstGeil2005!"
+is_valid, message = check_password(test_pw)
+
+print("Gültig?", is_valid)
+print("Feedback:", message)

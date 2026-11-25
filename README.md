@@ -29,7 +29,7 @@ Um maximale Sicherheit zu gewährleisten, müssen Passwörter folgende Richtlini
 ## 🚀 Geplante Umsetzung
 
 - [x] Definition der Sicherheitskriterien & Architektur
-- [ ] Implementierung der Passwort-Validierung nach den definierten Kriterien
+- [x] Implementierung der Passwort-Validierung nach den definierten Kriterien
 - [ ] Verschlüsselungsschicht (z. B. via Fernet / AES-GCM)
 - [ ] Authentifizierung via Masterpasswort
 - [ ] Sichere lokale Speicherung der Zugangsdaten
