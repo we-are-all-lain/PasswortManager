@@ -7,11 +7,3 @@ from os import write
 conn = sqlite3.connect("password.db")
 cursor = conn.cursor()
 
-cursor.execute("""
-CREATE TABLE IF NOT EXISTS nutzer (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    alter INTEGER,
-    email TEXT UNIQUE
-)
-""")
