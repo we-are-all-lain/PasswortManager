@@ -1,7 +1,11 @@
-import string
+import os
 import re
+import string
 
-def load_blacklist(filepath="blacklist.txt"):
+DEFAULT_BLACKLIST_PATH = os.path.join(os.path.dirname(__file__), "blacklist.txt")
+
+
+def load_blacklist(filepath=DEFAULT_BLACKLIST_PATH):
     try:
         with open(filepath, "r", encoding="utf-8") as f:
             return [
@@ -49,8 +53,9 @@ def check_password(password):
         return False, errors
 
 
-test_pw = "AlexanderDerAdminIstGeil2005!"
-is_valid, message = check_password(test_pw)
+if __name__ == "__main__":
+    test_pw = "AlexanderDerAdminIstGeil2005!"
+    is_valid, message = check_password(test_pw)
 
-print("Gültig?", is_valid)
-print("Feedback:", message)
+    print("Gültig?", is_valid)
+    print("Feedback:", message)
