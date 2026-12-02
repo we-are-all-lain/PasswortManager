@@ -1,4 +1,4 @@
-# Einstiegspunkt für den Passwort-Manager
+
 
 from gui import start_app
 from storage import init_db

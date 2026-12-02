@@ -26,11 +26,11 @@ Um maximale Sicherheit zu gewährleisten, müssen Passwörter folgende Richtlini
 
 ---
 
-## 🚀 Geplante Umsetzung
+## 🚀 Umsetzung
 
 - [x] Definition der Sicherheitskriterien & Architektur
-- [x] Implementierung der Passwort-Validierung nach den definierten Kriterien
-- [ ] Verschlüsselungsschicht (z. B. via Fernet / AES-GCM)
-- [ ] Authentifizierung via Masterpasswort
-- [ ] Sichere lokale Speicherung der Zugangsdaten
-- [ ] Benutzeroberfläche (CLI oder grafische Oberfläche)
+- [x] Implementierung der Passwort-Validierung & Passwort-Generierung nach den definierten Kriterien
+- [x] Verschlüsselungsschicht (Fernet / AES + PBKDF2-HMAC-SHA256)
+- [x] Authentifizierung via Masterpasswort
+- [x] Sichere lokale Speicherung der Zugangsdaten (SQLite)
+- [x] Grafische Benutzeroberfläche (PySide6 + Qt Designer `.ui`-Dateien)

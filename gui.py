@@ -20,7 +20,7 @@ from storage import (
     get_password_entries,
     init_db,
 )
-from validator import check_password
+from validator import check_password, generate_password
 
 UI_PATH = os.path.join(os.path.dirname(__file__), "main_window.ui")
 AUTH_UI_PATH = os.path.join(os.path.dirname(__file__), "auth_dialog.ui")
@@ -127,6 +127,7 @@ class MainWindow(QDialog):
 
         # 3. Widgets mit Funktionen verbinden
         self.ui.passwordFeedbackLabel.setVisible(False)
+        self.ui.generateButton.clicked.connect(self.on_generate_clicked)
         self.ui.saveButton.clicked.connect(self.on_confirm_clicked)
         self.ui.passwordInput.textChanged.connect(self.update_password_feedback)
         self.ui.showPasswordCheckBox.toggled.connect(self.toggle_password_visibility)
@@ -136,6 +137,9 @@ class MainWindow(QDialog):
 
         # 4. Gespeicherte Einträge laden
         self.load_entries()
+
+    def on_generate_clicked(self) -> None:
+        self.ui.passwordInput.setText(generate_password())
 
     def toggle_password_visibility(self, checked: bool) -> None:
         mode = QLineEdit.EchoMode.Normal if checked else QLineEdit.EchoMode.Password
