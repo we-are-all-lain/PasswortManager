@@ -83,7 +83,7 @@ def generate_password(length: int = 16) -> str:
 
 
 if __name__ == "__main__":
-    test_pw = "AlexanderDerAdminIstGeil2005!"
+    test_pw = "AlexanderDerAdmin2005!"
     is_valid, message = check_password(test_pw)
 
     print("Gültig?", is_valid)
